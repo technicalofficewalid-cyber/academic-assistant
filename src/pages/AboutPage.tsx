@@ -51,7 +51,11 @@ export function AboutPage() {
                 <span className="chip py-0 text-[10px]">{source.kind}</span>
                 {source.requiresKey && (
                   <span className={`text-[10px] ${hasKey(source) ? 'text-emerald-600' : 'text-amber-600 dark:text-amber-400'}`}>
-                    {hasKey(source) ? t('settings.keyPresent') : t('settings.keyMissing')}
+                    {hasKey(source)
+                      ? t('settings.keyPresent')
+                      : source.keyRequired
+                        ? t('settings.keyRequired')
+                        : t('settings.keyMissing')}
                   </span>
                 )}
                 {source.homepage && (

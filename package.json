@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "المساعد الأكاديمي — multi-source academic search with an explainable 1-10 trust score",
+  "description": "الباحث الأكاديمي الذكي — multi-source academic search with an explainable 1-10 trust score",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

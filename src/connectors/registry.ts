@@ -68,17 +68,19 @@ export function deeplinksFor(query: string, locale: Locale): Array<{ id: string;
 
 /**
  * Whether an authenticated request can be made for this source. Never exposes
- * the key. Behind a proxy the key lives in the proxy, so the build does not
- * need its own copy and the UI must not report it as missing.
+ * the key. Behind a proxy the key lives in the proxy, so a source that can work
+ * without one must not be reported as missing it. A source whose key is
+ * mandatory is different: claiming a key there would contradict its "needs a
+ * key" label and the search that fails, so only a real key counts.
  */
 export function hasKey(source: SourceConfig): boolean {
   if (!source.keyEnv) return false;
-  if (usingProxy()) return true;
   const bag: Record<string, string | undefined> = {
     VITE_OPENALEX_API_KEY: import.meta.env.VITE_OPENALEX_API_KEY,
     VITE_SEMANTIC_SCHOLAR_API_KEY: import.meta.env.VITE_SEMANTIC_SCHOLAR_API_KEY,
     VITE_CORE_API_KEY: import.meta.env.VITE_CORE_API_KEY,
     VITE_CONSENSUS_API_KEY: import.meta.env.VITE_CONSENSUS_API_KEY,
   };
-  return Boolean(bag[source.keyEnv]?.trim());
+  if (bag[source.keyEnv]?.trim()) return true;
+  return usingProxy() && !source.keyRequired;
 }

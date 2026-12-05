@@ -1,7 +1,7 @@
 import type { MessageKey } from './ar';
 
 export const en: Record<MessageKey, string> = {
-  'app.name': 'Academic Assistant',
+  'app.name': 'Smart Academic Researcher',
   'app.tagline': 'Trustworthy sources for your thesis, with a score that explains itself',
   'footer.credit': 'لوجه الله تعالى من الباحث وليد محمود — دعواتكم لأمي وأبي',
   'footer.creditName': 'وليد محمود',
@@ -175,21 +175,22 @@ export const en: Record<MessageKey, string> = {
   'settings.clearHistory': 'Clear search history',
   'settings.clearCache': 'Clear cached results',
   'settings.saved': 'Saved',
-  'settings.storageNote': 'Everything in this build stays on your device (IndexedDB).',
+  'settings.storageNote':
+    'Your library and search history are stored on your device (IndexedDB). When you sign in with Google, the library is also copied to Firestore under your account.',
 
   'about.title': 'About the app and its sources',
   'about.what':
-    'Academic Assistant is a search tool for graduate students and researchers: it gathers results from official scholarly sources, merges duplicates, and scores every reference from 1 to 10 with an explainable score.',
+    'Smart Academic Researcher is a search tool for graduate students and researchers: it gathers results from official scholarly sources, merges duplicates, and scores every reference from 1 to 10 with an explainable score.',
   'about.scoring': 'How the score is built',
   'about.scoringBody':
     'Five weighted components: publisher reputation 30%, peer review 20%, citations and recency 15%, relevance to your study 25%, metadata completeness 10%. When a component has no data, its weight is redistributed and the result is marked "partial estimate".',
   'about.sources': 'Sources',
   'about.privacy': 'Privacy',
   'about.privacyBody':
-    'Nothing about you goes to any server in this build: searches go straight to the scholarly sources, and what you save stays in your browser.',
+    'Your searches go straight to the scholarly sources; arXiv and CORE requests pass through a Cloudflare proxy because those two block direct browser calls. Google sign-in is handled by Firebase, and your library is copied to Firestore under your account so it follows you across devices. The copy on your device is the working copy.',
   'about.limits': 'Limits of this phase',
   'about.limitsBody':
-    'Arabic sources, translation, the Android app and the Sci-Hub module are not built yet. Sign-in is local and temporary. Full texts open from open-access links only.',
+    'Arabic sources, translation, the Android app and the Sci-Hub module are not built yet. Full texts open from open-access links only.',
   'about.version': 'Version {version}',
   'about.docs': 'Docs',
   'about.homepage': 'Homepage',

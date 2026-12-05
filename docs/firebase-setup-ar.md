@@ -13,7 +13,7 @@
 ## ٢. تفعيل الدخول بحساب Google
 1. من القائمة الشمال: **Build → Authentication**، ثم **Get started**.
 2. تبويب **Sign-in method** → اختار **Google** → فعّل **Enable**.
-3. **Project public-facing name**: `المساعد الأكاديمي`.
+3. **Project public-facing name**: `الباحث الأكاديمي الذكي`.
 4. **Support email**: اختار بريدك.
 5. **Save**.
 

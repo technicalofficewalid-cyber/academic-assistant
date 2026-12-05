@@ -1,7 +1,7 @@
 import type { MessageKey } from './ar';
 
 export const fr: Record<MessageKey, string> = {
-  'app.name': 'Assistant Académique',
+  'app.name': 'Chercheur académique intelligent',
   'app.tagline': 'Des sources fiables pour votre thèse, avec une note qui s’explique',
   'footer.credit': 'لوجه الله تعالى من الباحث وليد محمود — دعواتكم لأمي وأبي',
   'footer.creditName': 'وليد محمود',
@@ -175,21 +175,22 @@ export const fr: Record<MessageKey, string> = {
   'settings.clearHistory': 'Effacer l’historique',
   'settings.clearCache': 'Vider le cache',
   'settings.saved': 'Enregistré',
-  'settings.storageNote': 'Tout reste sur votre appareil (IndexedDB).',
+  'settings.storageNote':
+    'Votre bibliothèque et votre historique de recherche sont enregistrés sur votre appareil (IndexedDB). Si vous vous connectez avec Google, la bibliothèque est aussi copiée dans Firestore sous votre compte.',
 
   'about.title': 'À propos de l’application et des sources',
   'about.what':
-    'Assistant Académique est un outil de recherche pour les doctorants et les chercheurs : il rassemble des résultats de sources savantes officielles, fusionne les doublons et note chaque référence de 1 à 10 avec une note explicable.',
+    'Chercheur académique intelligent est un outil de recherche pour les doctorants et les chercheurs : il rassemble des résultats de sources savantes officielles, fusionne les doublons et note chaque référence de 1 à 10 avec une note explicable.',
   'about.scoring': 'Comment la note est calculée',
   'about.scoringBody':
     'Cinq composants pondérés : réputation de l’éditeur 30 %, révision par les pairs 20 %, citations et actualité 15 %, pertinence 25 %, complétude 10 %. Si un composant manque de données, son poids est redistribué et le résultat porte la mention « estimation partielle ».',
   'about.sources': 'Sources',
   'about.privacy': 'Confidentialité',
   'about.privacyBody':
-    'Rien vous concernant n’est envoyé à un serveur : les recherches vont directement aux sources, et ce que vous enregistrez reste dans votre navigateur.',
+    'Vos recherches vont directement aux sources scientifiques ; les requêtes arXiv et CORE passent par un proxy Cloudflare, car ces deux sources bloquent les appels directs depuis le navigateur. La connexion Google est gérée par Firebase, et votre bibliothèque est copiée dans Firestore sous votre compte pour vous suivre d’un appareil à l’autre. La copie sur votre appareil reste la copie de travail.',
   'about.limits': 'Limites de cette phase',
   'about.limitsBody':
-    'Les sources arabes, la traduction, l’application Android et le module Sci-Hub ne sont pas encore construits. La connexion est locale et temporaire. Les textes intégraux ne s’ouvrent que par des liens en libre accès.',
+    'Les sources arabes, la traduction, l’application Android et le module Sci-Hub ne sont pas encore construits. Les textes intégraux ne s’ouvrent que par des liens en libre accès.',
   'about.version': 'Version {version}',
   'about.docs': 'Documentation',
   'about.homepage': 'Site',
