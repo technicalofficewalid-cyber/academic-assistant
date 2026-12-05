@@ -110,6 +110,8 @@ export interface SourceConfig {
   /** Parser key. Reusing an existing parser is what makes a JSON-only addition possible. */
   connector: string;
   baseUrl: string;
+  /** Fixed query parameters added to every request, e.g. a Crossref filter. */
+  queryParams?: Record<string, string>;
   homepage?: string;
   docs?: string;
   /** Languages the source indexes, ISO 639-1. */

@@ -3,6 +3,7 @@ import { createArxivConnector } from './arxiv';
 import { createConsensusConnector } from './consensus';
 import { createCoreConnector } from './core';
 import { createCrossrefConnector } from './crossref';
+import { createDataCiteConnector } from './datacite';
 import { createDoajConnector } from './doaj';
 import { buildDeeplinkUrl } from './deeplink';
 import { usingProxy } from '../lib/http';
@@ -23,6 +24,7 @@ const FACTORIES: Record<string, (config: SourceConfig) => Connector> = {
   crossref: createCrossrefConnector,
   semanticscholar: createSemanticScholarConnector,
   arxiv: createArxivConnector,
+  datacite: createDataCiteConnector,
   doaj: createDoajConnector,
   europepmc: createEuropePmcConnector,
   core: createCoreConnector,

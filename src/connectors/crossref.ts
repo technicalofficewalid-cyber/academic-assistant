@@ -56,6 +56,7 @@ export function createCrossrefConnector(config: SourceConfig): Connector {
           query: context.query,
           rows: Math.min(context.limit, 50),
           mailto: CONTACT_EMAIL ?? undefined,
+          ...(config.queryParams ?? {}),
         },
       });
       const data = await fetchJson<CrossrefResponse>(url, { signal: context.signal });

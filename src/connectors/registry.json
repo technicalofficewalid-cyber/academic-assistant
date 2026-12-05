@@ -261,6 +261,85 @@
         "en": "It offers no official API, and scraping it breaks its terms. It appears as a button that opens the same search in a new tab, and nothing is scored on its behalf.",
         "fr": "Aucune API officielle, et l'extraction automatique viole ses conditions. Il apparaît comme un bouton qui ouvre la même recherche, sans aucune note."
       }
+    },
+    {
+      "id": "ekb-journals",
+      "name": {
+        "ar": "بنك المعرفة المصري (المجلات)",
+        "en": "EKB journals (Egyptian Knowledge Bank)",
+        "fr": "Revues EKB (Banque du savoir égyptienne)"
+      },
+      "kind": "api",
+      "connector": "crossref",
+      "baseUrl": "https://api.crossref.org",
+      "queryParams": {
+        "filter": "prefix:10.21608"
+      },
+      "homepage": "https://journals.ekb.eg",
+      "docs": "https://api.crossref.org/swagger-ui/index.html",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "المجلات العلمية المصرية المستضافة على منصة بنك المعرفة المصري فقط (بادئة DOI ‏10.21608 عبر Crossref). لا يشمل قواعد البيانات المشتركة فيها ولا الناشرين الدوليين، فهذه تتطلب دخولاً مؤسسياً.",
+        "en": "Egyptian journals hosted on the Egyptian Knowledge Bank's journal platform only (DOI prefix 10.21608, searched through Crossref). It does not cover the databases EKB subscribes to or international publishers, which need institutional login.",
+        "fr": "Uniquement les revues égyptiennes hébergées sur la plateforme de revues de l'EKB (préfixe DOI 10.21608, via Crossref). Les bases d'abonnement et les éditeurs internationaux exigent une connexion institutionnelle."
+      }
+    },
+    {
+      "id": "ekb-portal",
+      "name": {
+        "ar": "بنك المعرفة المصري (الموقع)",
+        "en": "EKB portal",
+        "fr": "Portail EKB"
+      },
+      "kind": "deeplink",
+      "connector": "deeplink",
+      "baseUrl": "",
+      "homepage": "https://www.ekb.eg",
+      "urlTemplate": "https://www.ekb.eg/",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "لا توجد واجهة بحث عامة للبوابة؛ الدخول بحسابك الشخصي. يفتح الزر الموقع الرئيسي، ولا يُنسب إليه أي نتيجة أو تقييم.",
+        "en": "The portal has no public search interface and needs your own login. The button opens the main site; no results or scores are attributed to it.",
+        "fr": "Le portail n'a pas d'interface de recherche publique et exige votre propre connexion. Le bouton ouvre le site principal ; aucun résultat ni score ne lui est attribué."
+      }
+    },
+    {
+      "id": "datacite",
+      "name": {
+        "ar": "DataCite (مستودعات وZenodo)",
+        "en": "DataCite (repositories, Zenodo)",
+        "fr": "DataCite (dépôts, Zenodo)"
+      },
+      "kind": "api",
+      "connector": "datacite",
+      "baseUrl": "https://api.datacite.org",
+      "homepage": "https://datacite.org",
+      "docs": "https://support.datacite.org/docs/api",
+      "languages": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "سجل DOI لمستودعات الجامعات وZenodo ومجلات خارج Crossref، وفيه مواد عربية كثيرة. لا يذكر التحكيم العلمي، فيُترك مجهولاً ولا يُفترض.",
+        "en": "DOI registry for university repositories, Zenodo and journals outside Crossref, with a lot of Arabic material. It does not report peer review, so that is left unknown, not assumed.",
+        "fr": "Registre DOI des dépôts universitaires, de Zenodo et de revues hors Crossref, avec beaucoup de contenu arabe. Il n'indique pas la relecture par les pairs, laissée inconnue plutôt que supposée."
+      }
     }
   ]
 }
