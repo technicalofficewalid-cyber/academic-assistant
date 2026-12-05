@@ -1,3 +1,4 @@
+import registry from '../connectors/registry.json';
 /**
  * One HTTP path for every connector: builds the right URL (direct, dev proxy or
  * the phase-2 Cloudflare Worker proxy), applies a timeout, and retries only what
@@ -42,7 +43,12 @@ export function apiUrl(sourceId: string, baseUrl: string, path: string, options:
     query.set(key, String(value));
   }
   const suffix = query.toString() ? `?${query.toString()}` : '';
-  if (PROXY_BASE) return `${PROXY_BASE}/${sourceId}${path}${suffix}`;
+  // Only sources that need it go through the proxy: its shared Cloudflare IPs
+  // would exhaust keyless quotas (OpenAlex) that a browser gets to itself.
+  const proxied = (registry.sources as Array<{ id: string; needsProxy?: boolean }>).some(
+    (source) => source.id === sourceId && source.needsProxy
+  );
+  if (PROXY_BASE && proxied) return `${PROXY_BASE}/${sourceId}${path}${suffix}`;
   if (import.meta.env.DEV) return `/proxy/${sourceId}${path}${suffix}`;
   return `${baseUrl.replace(/\/+$/, '')}${path}${suffix}`;
 }

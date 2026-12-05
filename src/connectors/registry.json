@@ -77,7 +77,8 @@
         "ar": "فهرس دلالي كبير. بدون مفتاح يحدّ طلباته بشدة وقد يرفض الطلب مؤقتاً، ويظهر ذلك كتعذّر في هذا المصدر وحده دون تعطيل البقية.",
         "en": "A large semantic index. Without a key it throttles hard and may refuse a request; that shows up as a failure for this source only.",
         "fr": "Un grand index sémantique. Sans clé, il limite fortement les requêtes et peut en refuser une ; cela n'affecte que cette source."
-      }
+      },
+      "needsProxy": true
     },
     {
       "id": "arxiv",
@@ -101,7 +102,8 @@
         "ar": "مستودع المسودات في الفيزياء والرياضيات والحاسوب. كل ما فيه مسودة غير محكَّمة، والتقييم يعكس ذلك.",
         "en": "The preprint repository for physics, mathematics and computer science. Everything in it is an unrefereed preprint, and the score reflects that.",
         "fr": "Le dépôt de prépublications en physique, mathématiques et informatique. Tout y est non révisé par les pairs, et la note le reflète."
-      }
+      },
+      "needsProxy": true
     },
     {
       "id": "doaj",
@@ -151,7 +153,8 @@
         "ar": "فهرس الطب وعلوم الحياة، ويشمل PubMed وPMC. لا يرسل ترويسات CORS، لذلك يمر عبر وسيط في وضع التطوير.",
         "en": "The medicine and life-sciences index, covering PubMed and PMC. It sends no CORS headers, so it goes through the dev proxy.",
         "fr": "L'index de médecine et de sciences de la vie, couvrant PubMed et PMC. Sans en-têtes CORS, il passe par le proxy de développement."
-      }
+      },
+      "needsProxy": true
     },
     {
       "id": "core",
@@ -178,7 +181,8 @@
         "ar": "أكبر تجميع للمستودعات الجامعية المفتوحة، وأفضل مصدر للنصوص الكاملة القانونية. بلا مفتاح يحدّ الطلبات، وبمفتاح يعمل بسلاسة.",
         "en": "The largest aggregation of open institutional repositories and the best source of legal full texts. Keyless it throttles; with a key it runs smoothly.",
         "fr": "La plus grande agrégation de dépôts institutionnels ouverts et la meilleure source de textes intégraux légaux. Sans clé, il limite les requêtes."
-      }
+      },
+      "needsProxy": true
     },
     {
       "id": "consensus",
