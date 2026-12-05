@@ -122,7 +122,9 @@ export function HomePage() {
                 />
                 <span className="flex-1 font-medium">{localizeSourceName(source, locale)}</span>
                 {source.requiresKey && !hasKey(source) && (
-                  <span className="text-[10px] text-amber-600 dark:text-amber-400">{t('settings.keyMissing')}</span>
+                  <span className="text-[10px] text-amber-600 dark:text-amber-400">
+                    {source.keyRequired ? t('settings.keyRequired') : t('settings.keyMissing')}
+                  </span>
                 )}
               </label>
             );

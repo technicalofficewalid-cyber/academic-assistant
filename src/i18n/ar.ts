@@ -166,6 +166,7 @@ export const ar = {
   'settings.sourcesHint': 'تغيير التفعيل يسري على البحث القادم.',
   'settings.keyPresent': 'مفتاح مُعدّ في هذه النسخة',
   'settings.keyMissing': 'بلا مفتاح، يعمل بحدود أقل',
+  'settings.keyRequired': 'يحتاج مفتاحاً للعمل',
   'settings.data': 'البيانات',
   'settings.clearLibrary': 'حذف المكتبة',
   'settings.clearHistory': 'حذف سجل البحث',

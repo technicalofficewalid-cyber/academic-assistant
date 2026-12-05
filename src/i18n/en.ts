@@ -168,6 +168,7 @@ export const en: Record<MessageKey, string> = {
   'settings.sourcesHint': 'Changes apply to the next search.',
   'settings.keyPresent': 'Key configured in this build',
   'settings.keyMissing': 'No key, works at a lower rate',
+  'settings.keyRequired': 'Needs an API key to work',
   'settings.data': 'Data',
   'settings.clearLibrary': 'Clear library',
   'settings.clearHistory': 'Clear search history',

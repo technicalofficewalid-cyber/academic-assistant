@@ -1,4 +1,4 @@
-import { apiUrl, envKey, fetchJson, usingProxy } from '../lib/http';
+import { apiUrl, envKey, fetchJson, SourceError, usingProxy } from '../lib/http';
 import { hashId, normalizeDoi, parseAuthorName, stripMarkup } from '../lib/text';
 import type { Connector, DocType, SearchContext, SourceConfig, UnifiedResult } from './types';
 
@@ -54,7 +54,7 @@ export function createConsensusConnector(config: SourceConfig): Connector {
     async search(context: SearchContext): Promise<UnifiedResult[]> {
       // The API answers 401 without a key. Behind a proxy the key is injected
       // there, so only a direct call needs one in the build.
-      if (!key && !usingProxy()) throw new Error('consensus:missing-key');
+      if (!key && !usingProxy()) throw new SourceError('config', 'consensus:missing-key');
 
       const url = apiUrl(config.id, config.baseUrl, '/v1/search', {
         params: {

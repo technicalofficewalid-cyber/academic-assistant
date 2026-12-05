@@ -118,6 +118,8 @@ export interface SourceConfig {
   healthy: boolean;
   /** True when the source refuses most traffic without a key. */
   requiresKey: boolean;
+  /** A key is mandatory: without it the source cannot answer at all. */
+  keyRequired?: boolean;
   /** Build-time env variable that carries the key, if any. */
   keyEnv?: string;
   /** Shown on the About screen. */

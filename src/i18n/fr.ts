@@ -168,6 +168,7 @@ export const fr: Record<MessageKey, string> = {
   'settings.sourcesHint': 'Les changements s’appliquent à la prochaine recherche.',
   'settings.keyPresent': 'Clé configurée dans cette version',
   'settings.keyMissing': 'Sans clé, fonctionne à un rythme réduit',
+  'settings.keyRequired': "Nécessite une clé API pour fonctionner",
   'settings.data': 'Données',
   'settings.clearLibrary': 'Vider la bibliothèque',
   'settings.clearHistory': 'Effacer l’historique',

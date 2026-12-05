@@ -203,7 +203,8 @@
         "ar": "محرك بحث يقرأ داخل النصوص الكاملة ويصنّف نوع الدراسة. واجهته البرمجية تتطلب مفتاحاً على كل الخطط، والمجاني منها ٣٠ طلباً في الشهر وبحد ٢٠ مرجعاً للطلب، فبدون مفتاح يظهر المصدر كتعذّر بدل أن يدّعي نتيجة.",
         "en": "A search engine that reads inside full texts and labels study type. Its API needs a key on every plan, and the free plan allows 30 calls a month with at most 20 papers per request; without a key the source reports a failure instead of pretending to have searched.",
         "fr": "Un moteur de recherche qui lit dans les textes intégraux et indique le type d'étude. Son API exige une clé sur toutes les offres, et l'offre gratuite autorise 30 appels par mois et 20 articles par requête ; sans clé, la source signale un échec au lieu de prétendre avoir cherché."
-      }
+      },
+      "keyRequired": true
     },
     {
       "id": "hal",
