@@ -37,20 +37,9 @@ jobs:
         run: npm run build
         env:
           # Optional. Absent values simply keep the app on the keyless limits.
-          VITE_OPENALEX_API_KEY: ${{ secrets.VITE_OPENALEX_API_KEY }}
-          VITE_SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.VITE_SEMANTIC_SCHOLAR_API_KEY }}
-          VITE_CORE_API_KEY: ${{ secrets.VITE_CORE_API_KEY }}
-          VITE_CONSENSUS_API_KEY: ${{ secrets.VITE_CONSENSUS_API_KEY }}
+          # Keys are never baked into the deployed bundle (the site and its JS are public):
+          # they live in the Cloudflare Worker's environment variables instead.
           VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
-          # Public Firebase identifiers; the app stays on the local provider when empty.
-          VITE_AUTH_MODE: ${{ vars.VITE_AUTH_MODE }}
-          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
-          VITE_FIREBASE_MEASUREMENT_ID: ${{ vars.VITE_FIREBASE_MEASUREMENT_ID }}
           # Set once the phase-2 Cloudflare Worker proxy exists.
           VITE_PROXY_BASE: ${{ vars.VITE_PROXY_BASE }}
 
