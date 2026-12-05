@@ -1,6 +1,6 @@
 /**
  * One HTTP path for every connector: builds the right URL (direct, dev proxy or
- * the phase-2 Cloud Functions proxy), applies a timeout, and retries only what
+ * the phase-2 Cloudflare Worker proxy), applies a timeout, and retries only what
  * is worth retrying.
  */
 
@@ -146,6 +146,7 @@ export function envKey(name: string | undefined): string | null {
     VITE_OPENALEX_API_KEY: import.meta.env.VITE_OPENALEX_API_KEY,
     VITE_SEMANTIC_SCHOLAR_API_KEY: import.meta.env.VITE_SEMANTIC_SCHOLAR_API_KEY,
     VITE_CORE_API_KEY: import.meta.env.VITE_CORE_API_KEY,
+    VITE_CONSENSUS_API_KEY: import.meta.env.VITE_CONSENSUS_API_KEY,
   };
   return bag[name]?.trim() || null;
 }

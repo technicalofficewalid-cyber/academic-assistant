@@ -1,9 +1,11 @@
 import registryData from './registry.json';
 import { createArxivConnector } from './arxiv';
+import { createConsensusConnector } from './consensus';
 import { createCoreConnector } from './core';
 import { createCrossrefConnector } from './crossref';
 import { createDoajConnector } from './doaj';
 import { buildDeeplinkUrl } from './deeplink';
+import { usingProxy } from '../lib/http';
 import { createEuropePmcConnector } from './europepmc';
 import { createHalConnector } from './hal';
 import { createOpenAlexConnector } from './openalex';
@@ -24,6 +26,7 @@ const FACTORIES: Record<string, (config: SourceConfig) => Connector> = {
   doaj: createDoajConnector,
   europepmc: createEuropePmcConnector,
   core: createCoreConnector,
+  consensus: createConsensusConnector,
   hal: createHalConnector,
 };
 
@@ -61,13 +64,19 @@ export function deeplinksFor(query: string, locale: Locale): Array<{ id: string;
   });
 }
 
-/** Whether the build carries the key a source can use. Never exposes the key. */
+/**
+ * Whether an authenticated request can be made for this source. Never exposes
+ * the key. Behind a proxy the key lives in the proxy, so the build does not
+ * need its own copy and the UI must not report it as missing.
+ */
 export function hasKey(source: SourceConfig): boolean {
   if (!source.keyEnv) return false;
+  if (usingProxy()) return true;
   const bag: Record<string, string | undefined> = {
     VITE_OPENALEX_API_KEY: import.meta.env.VITE_OPENALEX_API_KEY,
     VITE_SEMANTIC_SCHOLAR_API_KEY: import.meta.env.VITE_SEMANTIC_SCHOLAR_API_KEY,
     VITE_CORE_API_KEY: import.meta.env.VITE_CORE_API_KEY,
+    VITE_CONSENSUS_API_KEY: import.meta.env.VITE_CONSENSUS_API_KEY,
   };
   return Boolean(bag[source.keyEnv]?.trim());
 }

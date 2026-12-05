@@ -19,6 +19,7 @@ const HOSTS = {
   doaj: 'doaj.org',
   europepmc: 'www.ebi.ac.uk',
   core: 'api.core.ac.uk',
+  consensus: 'api.consensus.app',
   hal: 'api.archives-ouvertes.fr',
 };
 
@@ -111,6 +112,9 @@ export default {
     }
     if (match[1] === 'core' && env.CORE_API_KEY) {
       headers.set('Authorization', `Bearer ${env.CORE_API_KEY}`);
+    }
+    if (match[1] === 'consensus' && env.CONSENSUS_API_KEY) {
+      headers.set('x-api-key', env.CONSENSUS_API_KEY);
     }
 
     const upstream = await fetch(target.toString(), {

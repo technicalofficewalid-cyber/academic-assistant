@@ -40,8 +40,9 @@ jobs:
           VITE_OPENALEX_API_KEY: ${{ secrets.VITE_OPENALEX_API_KEY }}
           VITE_SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.VITE_SEMANTIC_SCHOLAR_API_KEY }}
           VITE_CORE_API_KEY: ${{ secrets.VITE_CORE_API_KEY }}
+          VITE_CONSENSUS_API_KEY: ${{ secrets.VITE_CONSENSUS_API_KEY }}
           VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
-          # Set once the phase-2 Cloud Functions proxy exists.
+          # Set once the phase-2 Cloudflare Worker proxy exists.
           VITE_PROXY_BASE: ${{ vars.VITE_PROXY_BASE }}
 
       - uses: actions/configure-pages@v6
