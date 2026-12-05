@@ -126,6 +126,16 @@ export function FiltersPanel({ filters, onChange }: { filters: Filters; onChange
         {t('results.filters.openAccess')}
       </label>
 
+      <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+        <input
+          type="checkbox"
+          checked={Boolean(filters.fullTextOnly)}
+          onChange={(event) => onChange({ ...filters, fullTextOnly: event.target.checked })}
+          className="size-4 rounded border-slate-300 accent-emerald-600"
+        />
+        {t('results.filters.fullText')}
+      </label>
+
       <div>
         <label className="label" htmlFor="min-score">
           {t('results.filters.minScore', { value: filters.minScore.toFixed(1) })}

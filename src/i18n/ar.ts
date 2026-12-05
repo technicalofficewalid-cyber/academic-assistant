@@ -54,6 +54,7 @@ export const ar = {
   'results.filters.type': 'نوع الوثيقة',
   'results.filters.language': 'اللغة',
   'results.filters.openAccess': 'الوصول المفتوح فقط',
+  'results.filters.fullText': 'النص الكامل المجاني فقط',
   'results.filters.minScore': 'أدنى تقييم: {value}',
   'results.filters.reset': 'إعادة ضبط',
   'results.sources': 'حالة المصادر',

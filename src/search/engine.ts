@@ -5,6 +5,7 @@ import { mergeResults } from '../lib/dedupe';
 import { SourceError } from '../lib/http';
 import { annotateRelevance } from '../lib/relevance';
 import { scoreReference, type ScoreResult } from '../lib/scoring';
+import { resolveFullText } from '../lib/unpaywall';
 
 /**
  * The search engine: fan out to every enabled source, keep failures isolated,
@@ -34,6 +35,8 @@ export interface Filters {
   docTypes: DocType[];
   languages: string[];
   openAccessOnly: boolean;
+  /** Only references that carry a resolved free full-text link. */
+  fullTextOnly: boolean;
   minScore: number;
 }
 
@@ -43,6 +46,7 @@ export const emptyFilters: Filters = {
   docTypes: [],
   languages: [],
   openAccessOnly: false,
+  fullTextOnly: false,
   minScore: 0,
 };
 
@@ -161,6 +165,7 @@ export async function runSearch(
 
   const raw = settled.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
   const merged = mergeResults(raw);
+  await resolveFullText(merged);
   annotateRelevance(params.query, params.studyTopic ?? null, merged);
 
   const currentYear = new Date().getFullYear();
@@ -200,6 +205,7 @@ export function matchesFilters(reference: ScoredReference, filters: Filters): bo
     if (!filters.languages.includes(language)) return false;
   }
   if (filters.openAccessOnly && reference.isOpenAccess !== true) return false;
+  if (filters.fullTextOnly && !reference.fullTextUrl) return false;
   if (filters.minScore > 0 && reference.score.total < filters.minScore) return false;
   return true;
 }

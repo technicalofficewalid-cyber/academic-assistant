@@ -55,32 +55,6 @@
       }
     },
     {
-      "id": "semanticscholar",
-      "name": {
-        "ar": "Semantic Scholar",
-        "en": "Semantic Scholar",
-        "fr": "Semantic Scholar"
-      },
-      "kind": "api",
-      "connector": "semanticscholar",
-      "baseUrl": "https://api.semanticscholar.org",
-      "homepage": "https://www.semanticscholar.org",
-      "docs": "https://api.semanticscholar.org/api-docs/graph",
-      "languages": [
-        "en"
-      ],
-      "enabled": true,
-      "healthy": true,
-      "requiresKey": false,
-      "keyEnv": "VITE_SEMANTIC_SCHOLAR_API_KEY",
-      "note": {
-        "ar": "فهرس دلالي كبير. بدون مفتاح يحدّ طلباته بشدة وقد يرفض الطلب مؤقتاً، ويظهر ذلك كتعذّر في هذا المصدر وحده دون تعطيل البقية.",
-        "en": "A large semantic index. Without a key it throttles hard and may refuse a request; that shows up as a failure for this source only.",
-        "fr": "Un grand index sémantique. Sans clé, il limite fortement les requêtes et peut en refuser une ; cela n'affecte que cette source."
-      },
-      "needsProxy": true
-    },
-    {
       "id": "arxiv",
       "name": {
         "ar": "arXiv",
@@ -130,31 +104,6 @@
         "en": "The directory of peer-reviewed open access journals. Every journal in it is refereed, which is the strongest peer-review evidence available without a key.",
         "fr": "Le répertoire des revues en libre accès à comité de lecture. Chaque revue y est évaluée par les pairs."
       }
-    },
-    {
-      "id": "europepmc",
-      "name": {
-        "ar": "Europe PMC / PubMed",
-        "en": "Europe PMC / PubMed",
-        "fr": "Europe PMC / PubMed"
-      },
-      "kind": "api",
-      "connector": "europepmc",
-      "baseUrl": "https://www.ebi.ac.uk",
-      "homepage": "https://europepmc.org",
-      "docs": "https://europepmc.org/RestfulWebService",
-      "languages": [
-        "en"
-      ],
-      "enabled": true,
-      "healthy": true,
-      "requiresKey": false,
-      "note": {
-        "ar": "فهرس الطب وعلوم الحياة، ويشمل PubMed وPMC. لا يرسل ترويسات CORS، لذلك يمر عبر وسيط في وضع التطوير.",
-        "en": "The medicine and life-sciences index, covering PubMed and PMC. It sends no CORS headers, so it goes through the dev proxy.",
-        "fr": "L'index de médecine et de sciences de la vie, couvrant PubMed et PMC. Sans en-têtes CORS, il passe par le proxy de développement."
-      },
-      "needsProxy": true
     },
     {
       "id": "core",

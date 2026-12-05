@@ -75,7 +75,6 @@ export function createCrossrefConnector(config: SourceConfig): Connector {
             return { family: author.family ?? parsed.family, given: author.given ?? parsed.given, name: printed };
           })
           .filter((author) => author.name.length > 0);
-        const pdf = (item.link ?? []).find((link) => link['content-type']?.includes('pdf'))?.URL ?? null;
 
         return [
           {
@@ -88,7 +87,9 @@ export function createCrossrefConnector(config: SourceConfig): Connector {
             publisher: item.publisher ?? null,
             doi,
             url: item.URL ?? (doi ? `https://doi.org/${doi}` : null),
-            fullTextUrl: pdf,
+            // Crossref link entries are publisher TDM links and are often behind a paywall,
+            // so they are not offered as free full text. Unpaywall resolves legal copies.
+            fullTextUrl: null,
             language: item.language ?? null,
             docType: TYPE_MAP[item.type ?? ''] ?? 'other',
             sourceId: config.id,

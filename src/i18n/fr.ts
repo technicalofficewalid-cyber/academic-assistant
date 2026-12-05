@@ -56,6 +56,7 @@ export const fr: Record<MessageKey, string> = {
   'results.filters.type': 'Type de document',
   'results.filters.language': 'Langue',
   'results.filters.openAccess': 'Libre accès uniquement',
+  'results.filters.fullText': 'Texte intégral gratuit uniquement',
   'results.filters.minScore': 'Note minimale : {value}',
   'results.filters.reset': 'Réinitialiser',
   'results.sources': 'État des sources',
