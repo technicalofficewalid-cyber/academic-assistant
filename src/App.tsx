@@ -13,7 +13,7 @@ import { LibraryProvider } from './state/library';
 import { SearchProvider } from './state/search';
 
 function RequireAuth() {
-  const { status } = useAuth();
+  const { status, isGuest } = useAuth();
   if (status === 'loading') {
     return (
       <div className="grid min-h-screen place-items-center text-sm text-slate-500">
@@ -21,7 +21,7 @@ function RequireAuth() {
       </div>
     );
   }
-  if (status === 'signed-out') return <Navigate to="/login" replace />;
+  if (status === 'signed-out' && !isGuest) return <Navigate to="/login" replace />;
   return <Outlet />;
 }
 

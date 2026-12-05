@@ -6,18 +6,24 @@ import { BookIcon } from '../components/Icons';
 import { LOCALES } from '../i18n';
 import type { Locale } from '../connectors/types';
 import { useApp } from '../state/app';
+import { authProvider } from '../auth/provider';
 
 export function LoginPage() {
   const { t, settings, update } = useApp();
-  const { status, signIn } = useAuth();
+  const { status, isGuest, signIn, continueAsGuest } = useAuth();
   const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  if (status === 'signed-in') return <Navigate to="/" replace />;
+  if (status === 'signed-in' || isGuest) return <Navigate to="/" replace />;
 
   const handleSignIn = async () => {
     setPending(true);
+    setError(null);
     try {
       await signIn();
+    } catch (reason) {
+      console.warn('auth: sign-in failed', reason);
+      setError(t('auth.error'));
     } finally {
       setPending(false);
     }
@@ -59,14 +65,22 @@ export function LoginPage() {
             {pending ? t('auth.googlePending') : t('auth.google')}
           </button>
 
-          <button type="button" onClick={() => void handleSignIn()} className="btn-ghost mt-2 w-full">
+          {error ? (
+            <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-xs leading-5 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
+              {error}
+            </p>
+          ) : null}
+
+          <button type="button" onClick={continueAsGuest} className="btn-ghost mt-2 w-full">
             {t('auth.guest')}
           </button>
 
-          <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-5 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-            <p className="font-semibold">{t('auth.demoTitle')}</p>
-            <p className="mt-0.5">{t('auth.demoBody')}</p>
-          </div>
+          {authProvider.kind === 'local' ? (
+            <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-5 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              <p className="font-semibold">{t('auth.demoTitle')}</p>
+              <p className="mt-0.5">{t('auth.demoBody')}</p>
+            </div>
+          ) : null}
         </div>
       </main>
 

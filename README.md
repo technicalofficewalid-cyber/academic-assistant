@@ -189,6 +189,8 @@ React 19.3.1 · Vite 8.4.1 · TypeScript 7.0.2 · Tailwind CSS 4.3.5 (إعداد
 
 1. من Firebase Console ← Project settings ← Your apps ← SDK setup، انسخ قيم الويب إلى متغيرات `VITE_FIREBASE_*`.
 2. اضبط `VITE_AUTH_MODE=firebase`.
+
+قيم مشروع `academic-assistant-78c60` محفوظة في `.env.production` المرفوع مع المستودع، فلا يحتاج بناء GitHub Pages أي متغيّرات إضافية. هذه معرّفات عامة تُشحن داخل أي تطبيق ويب لـFirebase، والحماية من `firestore.rules` وقائمة النطاقات المسموحة. التطوير المحلي لا يتأثر: `vite dev` لا يقرأ `.env.production`.
 3. في Authentication ← Settings ← Authorized domains، أضف نطاق النشر (`technicalofficewalid-cyber.github.io`).
 4. انشر `firestore.rules` (كل مستخدم يقرأ ويكتب شجرته `users/{uid}` فقط).
 

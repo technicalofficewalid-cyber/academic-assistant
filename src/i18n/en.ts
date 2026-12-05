@@ -16,6 +16,7 @@ export const en: Record<MessageKey, string> = {
   'auth.subtitle': 'Sign in to keep your references and projects, or continue as a guest.',
   'auth.google': 'Continue with Google',
   'auth.googlePending': 'Signing in…',
+  'auth.error': 'Sign-in did not complete. Allow pop-ups for this site, then try again.',
   'auth.guest': 'Continue as guest',
   'auth.demoTitle': 'Temporary local sign-in',
   'auth.demoBody':

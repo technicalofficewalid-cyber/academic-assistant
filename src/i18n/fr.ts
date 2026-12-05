@@ -16,6 +16,7 @@ export const fr: Record<MessageKey, string> = {
   'auth.subtitle': 'Connectez-vous pour conserver vos références et vos projets, ou continuez en invité.',
   'auth.google': 'Continuer avec Google',
   'auth.googlePending': 'Connexion…',
+  'auth.error': "La connexion n'a pas abouti. Vérifiez que les fenêtres pop-up sont autorisées, puis réessayez.",
   'auth.guest': 'Continuer en invité',
   'auth.demoTitle': 'Connexion locale temporaire',
   'auth.demoBody':

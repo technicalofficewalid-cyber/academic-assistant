@@ -65,7 +65,18 @@ export class FirebaseAuthProvider implements AuthProvider {
   async deleteAccount(): Promise<void> {
     const bundle = await getFirebase();
     if (!bundle) return;
+    const current = bundle.auth.currentUser;
+    if (!current) return;
+    // Delete the mirrored library first: after the account is gone, the rules
+    // no longer let anyone reach it.
+    try {
+      const { collection, deleteDoc, getDocs } = await import('firebase/firestore');
+      const docs = await getDocs(collection(bundle.db, 'users', current.uid, 'library'));
+      await Promise.all(docs.docs.map((entry) => deleteDoc(entry.ref)));
+    } catch (error) {
+      console.warn('firestore: could not clear the library before deleting the account', error);
+    }
     const { deleteUser } = await import('firebase/auth');
-    if (bundle.auth.currentUser) await deleteUser(bundle.auth.currentUser);
+    await deleteUser(current);
   }
 }

@@ -14,6 +14,7 @@ export const ar = {
   'auth.subtitle': 'سجّل الدخول لتحفظ مراجعك ومشاريعك، أو تابع كزائر.',
   'auth.google': 'الدخول بحساب Google',
   'auth.googlePending': 'جارٍ الدخول…',
+  'auth.error': 'لم يكتمل تسجيل الدخول. تأكد من السماح بالنوافذ المنبثقة ثم أعد المحاولة.',
   'auth.guest': 'المتابعة كزائر',
   'auth.demoTitle': 'تسجيل دخول محلي مؤقت',
   'auth.demoBody':
