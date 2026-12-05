@@ -1,9 +1,12 @@
 /**
- * The auth seam. Phase 1 ships a local provider that keeps a demo identity on
- * this device. Phase 2 swaps in Firebase Auth by implementing the same
- * interface (signInWithPopup on the web, Credential Manager on Android) and
- * returning it from createAuthProvider; nothing in the UI changes.
+ * The auth seam. The local provider keeps a demo identity on this device; the
+ * Firebase provider implements the same interface with a Google popup and is
+ * selected by createAuthProvider when VITE_AUTH_MODE=firebase and the config is
+ * complete. Nothing in the UI changes between the two.
  */
+
+import { FirebaseAuthProvider } from './firebase';
+import { firebaseEnabled } from '../lib/firebase';
 
 export interface AppUser {
   id: string;
@@ -77,7 +80,9 @@ export class LocalAuthProvider implements AuthProvider {
 }
 
 export function createAuthProvider(): AuthProvider {
-  // Phase 2: if (import.meta.env.VITE_AUTH_MODE === 'firebase') return new FirebaseAuthProvider();
+  // Firebase only when the build asks for it and carries a complete config.
+  // Anything missing or wrong leaves the local placeholder in charge.
+  if (firebaseEnabled()) return new FirebaseAuthProvider();
   return new LocalAuthProvider();
 }
 

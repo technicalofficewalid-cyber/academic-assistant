@@ -35,6 +35,8 @@ npm run typecheck
 | `VITE_CONSENSUS_API_KEY` | مفتاح Consensus، مطلوب للعمل (مجاني، ٣٠ طلباً شهرياً) |
 | `VITE_CONTACT_EMAIL` | يُرسل إلى OpenAlex/Crossref ضمن سياسة الاستخدام اللطيف |
 | `VITE_PROXY_BASE` | عنوان وسيط الإنتاج (Cloudflare Worker في المرحلة الثانية) |
+| `VITE_AUTH_MODE` | `firebase` لتشغيل Firebase Auth وFirestore؛ فارغاً يبقى الحساب المحلي |
+| `VITE_FIREBASE_API_KEY` … `VITE_FIREBASE_MEASUREMENT_ID` | إعداد الويب من Firebase Console (معرّفات عامة، ليست أسراراً) |
 
 المفاتيح تُقرأ وقت البناء من البيئة، ولا تُخزَّن في المستودع، ولا تُعرض في الواجهة (الواجهة تقول فقط: «مفتاح مُعدّ» أو «بلا مفتاح»).
 
@@ -159,7 +161,7 @@ React 19.3.1 · Vite 8.4.1 · TypeScript 7.0.2 · Tailwind CSS 4.3.5 (إعداد
 
 ## ما لم يُبنَ بعد (بقصد)
 
-- **Firebase**: المصادقة الحقيقية بحساب Google، Firestore، App Check، `firestore.rules` — على خطة Spark المجانية بلا بطاقة. الوسيط ليس دالة سحابية بل Cloudflare Worker (`docs/phase-2.md`). الواجهة جاهزة للتبديل: `src/auth/provider.ts` يعرّف العقد، والمنفّذ المحلي يوضح مكان Firebase.
+- **Firebase**: الكود جاهز (`src/auth/firebase.ts`، `src/lib/firebase.ts`، `src/state/sync.ts`، `firestore.rules`) وينتظر ما يلي: مفتاح API صحيحاً، وإضافة نطاق النشر إلى Authorized domains، ونشر قواعد Firestore. لم يُختبر تسجيل الدخول الحقيقي بعد. App Check لم يُضف. الوسيط ليس دالة سحابية بل Cloudflare Worker (`docs/phase-2.md`).
 - **المصادر العربية**: دار المنظومة، EKB، ASJP، SDL، المستودعات الخليجية، وموصّل OAI‑PMH/DSpace العام.
 - **الترجمة والتطبيع العربي الكامل والبحث بالسياق** (التطبيع الخفيف للتشابه موجود).
 - **Capacitor وAPK** والتوقيع وGitHub Releases (سير العمل جاهز في `.github/workflows/build-apk.yml` ولا يعمل حتى يوجد مجلد `android/`).
@@ -180,6 +182,19 @@ React 19.3.1 · Vite 8.4.1 · TypeScript 7.0.2 · Tailwind CSS 4.3.5 (إعداد
 - `build-apk.yml` — تشغيل يدوي فقط، ويتوقف بسلام ما دام مجلد `android/` غير موجود (المرحلة الثالثة). عند وجوده يبني APK موقّعاً ويرفعه إلى Release.
 
 تشغيل Pages يحتاج تفعيله مرة واحدة من إعدادات المستودع (Settings → Pages → Source: GitHub Actions).
+
+## Firebase (اختياري)
+
+التطبيق يعمل بلا Firebase: الحساب المحلي (`LocalAuthProvider`) يحفظ هوية تجريبية في هذا المتصفح فقط. لتفعيل الحساب الحقيقي:
+
+1. من Firebase Console ← Project settings ← Your apps ← SDK setup، انسخ قيم الويب إلى متغيرات `VITE_FIREBASE_*`.
+2. اضبط `VITE_AUTH_MODE=firebase`.
+3. في Authentication ← Settings ← Authorized domains، أضف نطاق النشر (`technicalofficewalid-cyber.github.io`).
+4. انشر `firestore.rules` (كل مستخدم يقرأ ويكتب شجرته `users/{uid}` فقط).
+
+التبديل مشروط: `createAuthProvider()` لا يستخدم Firebase إلا إذا كان `VITE_AUTH_MODE=firebase` وكانت `apiKey` و`authDomain` و`projectId` و`appId` كلها موجودة. أي قيمة ناقصة أو خاطئة تُبقي الحساب المحلي عاملاً، فلا تتعطّل الواجهة بسبب إعداد ناقص.
+
+القراءة تبقى من IndexedDB محلياً (تعمل بلا اتصال وبلا حساب)، وFirestore مرآة اختيارية للمكتبة المحفوظة: عند تسجيل الدخول تُدمج مكتبة الحساب مع المكتبة المحلية في الاتجاهين، وأي فشل في المزامنة يُسجَّل في console ولا يعطّل شيئاً.
 
 ## الخصوصية
 

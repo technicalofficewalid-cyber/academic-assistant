@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { authProvider, type AppUser } from './provider';
+import { syncLibrary } from '../state/sync';
 
 type AuthStatus = 'loading' | 'signed-in' | 'signed-out';
 
@@ -25,6 +26,9 @@ export function AuthProviderComponent({ children }: { children: ReactNode }) {
         if (cancelled) return;
         setUser(current);
         setStatus(current ? 'signed-in' : 'signed-out');
+        if (current && authProvider.kind === 'firebase') {
+          void syncLibrary(current.id);
+        }
       })
       .catch(() => {
         if (!cancelled) setStatus('signed-out');
@@ -38,6 +42,9 @@ export function AuthProviderComponent({ children }: { children: ReactNode }) {
     const signedIn = await authProvider.signInWithGoogle();
     setUser(signedIn);
     setStatus('signed-in');
+    if (authProvider.kind === 'firebase') {
+      void syncLibrary(signedIn.id);
+    }
   }, []);
 
   const signOut = useCallback(async () => {
