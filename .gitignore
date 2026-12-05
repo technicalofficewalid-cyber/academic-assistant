@@ -1,0 +1,33 @@
+# dependencies and build output
+node_modules
+dist
+dist-ssr
+.vite
+coverage
+*.log
+
+# local environment: keys never enter the repository
+.env
+.env.local
+.env.*.local
+*.local
+
+# Android (phase 3) build output and signing material
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/release.keystore
+*.jks
+*.keystore
+
+# Firebase config that carries project identifiers
+google-services.json
+GoogleService-Info.plist
+.firebase/
+
+# editor and OS noise
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

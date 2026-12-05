@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>المساعد الأكاديمي</title>
+    <meta name="description" content="المساعد الأكاديمي: بحث في مصادر علمية موثوقة مع تقييم شفاف لكل مرجع من ١ إلى ١٠." />
+    <meta name="theme-color" content="#0c162c" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="المساعد الأكاديمي" />
+    <style>
+      /* The Arabic font is bundled locally (public/fonts). No CDN request. */
+      @font-face {
+        font-family: 'Cairo';
+        src: url('./fonts/Cairo-Variable.woff2') format('woff2');
+        font-weight: 200 1000;
+        font-style: normal;
+        font-display: swap;
+      }
+      html, body { margin: 0; }
+      /* Only the pre-hydration screen is styled here; the app owns the palette
+         after mount so the light theme is not stuck on a dark background. */
+      #boot {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: 'Cairo', system-ui, sans-serif;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot"><p>جارٍ التحميل…</p></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

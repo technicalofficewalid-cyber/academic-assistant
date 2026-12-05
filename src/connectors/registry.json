@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "openalex",
+      "name": { "ar": "OpenAlex", "en": "OpenAlex", "fr": "OpenAlex" },
+      "kind": "api",
+      "connector": "openalex",
+      "baseUrl": "https://api.openalex.org",
+      "homepage": "https://openalex.org",
+      "docs": "https://docs.openalex.org",
+      "languages": ["en", "ar", "fr"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "keyEnv": "VITE_OPENALEX_API_KEY",
+      "note": {
+        "ar": "أكبر فهرس مفتوح للأعمال العلمية، وهو الوارث الرسمي لبيانات Microsoft Academic Graph. يعمل بلا مفتاح ضمن حد يومي مشترك، ومفتاح مجاني يرفع الحد عشر مرات.",
+        "en": "The largest open index of scholarly works, and the official successor to Microsoft Academic Graph data. Works keyless inside a shared daily budget; a free key raises that budget tenfold.",
+        "fr": "Le plus grand index ouvert de travaux scientifiques, successeur officiel des données Microsoft Academic Graph. Fonctionne sans clé dans un budget quotidien partagé ; une clé gratuite le multiplie par dix."
+      }
+    },
+    {
+      "id": "crossref",
+      "name": { "ar": "Crossref", "en": "Crossref", "fr": "Crossref" },
+      "kind": "api",
+      "connector": "crossref",
+      "baseUrl": "https://api.crossref.org",
+      "homepage": "https://www.crossref.org",
+      "docs": "https://api.crossref.org/swagger-ui/index.html",
+      "languages": ["en", "ar", "fr"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "السجل الرسمي لمعرّفات DOI. بيانات الناشرين نفسها، لذلك هو المرجع الأدق في أسماء المجلات والناشرين.",
+        "en": "The official DOI registration agency. Publisher-supplied metadata, which makes it the most accurate source for journal and publisher names.",
+        "fr": "L'agence officielle d'enregistrement des DOI. Métadonnées fournies par les éditeurs, donc la source la plus fiable pour les noms de revues et d'éditeurs."
+      }
+    },
+    {
+      "id": "semanticscholar",
+      "name": { "ar": "Semantic Scholar", "en": "Semantic Scholar", "fr": "Semantic Scholar" },
+      "kind": "api",
+      "connector": "semanticscholar",
+      "baseUrl": "https://api.semanticscholar.org",
+      "homepage": "https://www.semanticscholar.org",
+      "docs": "https://api.semanticscholar.org/api-docs/graph",
+      "languages": ["en"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "keyEnv": "VITE_SEMANTIC_SCHOLAR_API_KEY",
+      "note": {
+        "ar": "فهرس دلالي كبير. بدون مفتاح يحدّ طلباته بشدة وقد يرفض الطلب مؤقتاً، ويظهر ذلك كتعذّر في هذا المصدر وحده دون تعطيل البقية.",
+        "en": "A large semantic index. Without a key it throttles hard and may refuse a request; that shows up as a failure for this source only.",
+        "fr": "Un grand index sémantique. Sans clé, il limite fortement les requêtes et peut en refuser une ; cela n'affecte que cette source."
+      }
+    },
+    {
+      "id": "arxiv",
+      "name": { "ar": "arXiv", "en": "arXiv", "fr": "arXiv" },
+      "kind": "api",
+      "connector": "arxiv",
+      "baseUrl": "https://export.arxiv.org",
+      "homepage": "https://arxiv.org",
+      "docs": "https://info.arxiv.org/help/api/user-manual.html",
+      "languages": ["en"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "مستودع المسودات في الفيزياء والرياضيات والحاسوب. كل ما فيه مسودة غير محكَّمة، والتقييم يعكس ذلك.",
+        "en": "The preprint repository for physics, mathematics and computer science. Everything in it is an unrefereed preprint, and the score reflects that.",
+        "fr": "Le dépôt de prépublications en physique, mathématiques et informatique. Tout y est non révisé par les pairs, et la note le reflète."
+      }
+    },
+    {
+      "id": "doaj",
+      "name": { "ar": "DOAJ", "en": "DOAJ", "fr": "DOAJ" },
+      "kind": "api",
+      "connector": "doaj",
+      "baseUrl": "https://doaj.org",
+      "homepage": "https://doaj.org",
+      "docs": "https://doaj.org/api/v3/docs",
+      "languages": ["en", "ar", "fr"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "دليل الدوريات المفتوحة المحكَّمة. كل دورية فيه تخضع لتحكيم علمي، وهذا أقوى دليل تحكيم متاح بلا مفتاح.",
+        "en": "The directory of peer-reviewed open access journals. Every journal in it is refereed, which is the strongest peer-review evidence available without a key.",
+        "fr": "Le répertoire des revues en libre accès à comité de lecture. Chaque revue y est évaluée par les pairs."
+      }
+    },
+    {
+      "id": "europepmc",
+      "name": { "ar": "Europe PMC / PubMed", "en": "Europe PMC / PubMed", "fr": "Europe PMC / PubMed" },
+      "kind": "api",
+      "connector": "europepmc",
+      "baseUrl": "https://www.ebi.ac.uk",
+      "homepage": "https://europepmc.org",
+      "docs": "https://europepmc.org/RestfulWebService",
+      "languages": ["en"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "فهرس الطب وعلوم الحياة، ويشمل PubMed وPMC. لا يرسل ترويسات CORS، لذلك يمر عبر وسيط في وضع التطوير.",
+        "en": "The medicine and life-sciences index, covering PubMed and PMC. It sends no CORS headers, so it goes through the dev proxy.",
+        "fr": "L'index de médecine et de sciences de la vie, couvrant PubMed et PMC. Sans en-têtes CORS, il passe par le proxy de développement."
+      }
+    },
+    {
+      "id": "core",
+      "name": { "ar": "CORE", "en": "CORE", "fr": "CORE" },
+      "kind": "api",
+      "connector": "core",
+      "baseUrl": "https://api.core.ac.uk",
+      "homepage": "https://core.ac.uk",
+      "docs": "https://api.core.ac.uk/docs/v3",
+      "languages": ["en", "ar", "fr"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "keyEnv": "VITE_CORE_API_KEY",
+      "note": {
+        "ar": "أكبر تجميع للمستودعات الجامعية المفتوحة، وأفضل مصدر للنصوص الكاملة القانونية. بلا مفتاح يحدّ الطلبات، وبمفتاح يعمل بسلاسة.",
+        "en": "The largest aggregation of open institutional repositories and the best source of legal full texts. Keyless it throttles; with a key it runs smoothly.",
+        "fr": "La plus grande agrégation de dépôts institutionnels ouverts et la meilleure source de textes intégraux légaux. Sans clé, il limite les requêtes."
+      }
+    },
+    {
+      "id": "hal",
+      "name": { "ar": "HAL", "en": "HAL", "fr": "HAL" },
+      "kind": "api",
+      "connector": "hal",
+      "baseUrl": "https://api.archives-ouvertes.fr",
+      "homepage": "https://hal.science",
+      "docs": "https://api.archives-ouvertes.fr/docs",
+      "languages": ["fr", "en"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "المستودع الوطني الفرنسي للأوراق العلمية، وأقوى تغطية للبحث المكتوب بالفرنسية.",
+        "en": "The French national scholarly repository, with the strongest coverage of research written in French.",
+        "fr": "Le dépôt national français, avec la meilleure couverture de la recherche en français."
+      }
+    },
+    {
+      "id": "google-scholar",
+      "name": { "ar": "Google Scholar", "en": "Google Scholar", "fr": "Google Scholar" },
+      "kind": "deeplink",
+      "connector": "deeplink",
+      "baseUrl": "",
+      "homepage": "https://scholar.google.com.eg",
+      "docs": "https://scholar.google.com/intl/en/scholar/help.html",
+      "urlTemplate": "https://scholar.google.com.eg/scholar?q={query}",
+      "languages": ["en", "ar", "fr"],
+      "enabled": true,
+      "healthy": true,
+      "requiresKey": false,
+      "note": {
+        "ar": "لا يوفر واجهة برمجية رسمية، وسحب نتائجه آلياً يخالف شروطه. لذلك يظهر كزر يفتح البحث نفسه في تبويب جديد، ولا يُنسب إليه أي تقييم.",
+        "en": "It offers no official API, and scraping it breaks its terms. It appears as a button that opens the same search in a new tab, and nothing is scored on its behalf.",
+        "fr": "Aucune API officielle, et l'extraction automatique viole ses conditions. Il apparaît comme un bouton qui ouvre la même recherche, sans aucune note."
+      }
+    }
+  ]
+}
