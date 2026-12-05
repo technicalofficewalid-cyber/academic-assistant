@@ -103,17 +103,25 @@ export default {
       'User-Agent': 'academic-assistant/1.0 (https://github.com/technicalofficewalid-cyber/academic-assistant)',
     });
 
+    // Provider keys are OFF by default and must stay off until the route has
+    // real caller authorization. The Origin check above is not authentication
+    // (any client can send an Origin header) and the rate limit is per-IP and
+    // per-isolate, so a key stored here would be spendable by anyone who finds
+    // the URL. Set ALLOW_KEY_ROUTES=true only after adding caller auth and
+    // per-caller quotas; until then the keyless routes are the whole service.
+    const keysAllowed = env.ALLOW_KEY_ROUTES === 'true';
+
     // Keys live only here, never in the browser bundle.
-    if (match[1] === 'openalex' && env.OPENALEX_API_KEY) {
+    if (keysAllowed && match[1] === 'openalex' && env.OPENALEX_API_KEY) {
       target.searchParams.set('api_key', env.OPENALEX_API_KEY);
     }
-    if (match[1] === 'semanticscholar' && env.SEMANTIC_SCHOLAR_API_KEY) {
+    if (keysAllowed && match[1] === 'semanticscholar' && env.SEMANTIC_SCHOLAR_API_KEY) {
       headers.set('x-api-key', env.SEMANTIC_SCHOLAR_API_KEY);
     }
-    if (match[1] === 'core' && env.CORE_API_KEY) {
+    if (keysAllowed && match[1] === 'core' && env.CORE_API_KEY) {
       headers.set('Authorization', `Bearer ${env.CORE_API_KEY}`);
     }
-    if (match[1] === 'consensus' && env.CONSENSUS_API_KEY) {
+    if (keysAllowed && match[1] === 'consensus' && env.CONSENSUS_API_KEY) {
       headers.set('x-api-key', env.CONSENSUS_API_KEY);
     }
 
